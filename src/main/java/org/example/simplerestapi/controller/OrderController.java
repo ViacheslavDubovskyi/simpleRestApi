@@ -5,6 +5,8 @@ import org.example.simplerestapi.model.Product;
 import org.example.simplerestapi.service.OrderService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/orders")
 public class OrderController {
@@ -23,6 +25,11 @@ public class OrderController {
     @GetMapping("/{id}")
     public Order getOrder(@PathVariable String id) {
         return service.getOrder(id);
+    }
+
+    @GetMapping()
+    public Map<String, Order> getOrders() {
+        return service.getOrders();
     }
 
     @PutMapping("/{id}")
